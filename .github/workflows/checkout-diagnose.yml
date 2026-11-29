@@ -35,6 +35,8 @@ jobs:
           q "SELECT to_char(created_at AT TIME ZONE 'Africa/Cairo','Dy DD Mon') AS day, status, count(*) FROM orders WHERE created_at >= '$SINCE' GROUP BY 1,2,date_trunc('day',created_at AT TIME ZONE 'Africa/Cairo') ORDER BY date_trunc('day',created_at AT TIME ZONE 'Africa/Cairo')"
           echo "=== Place-order requests that passed the form checks and reached saving (rate-limit counter, kept ~1 day) ==="
           q "SELECT to_char(window_start AT TIME ZONE 'Africa/Cairo','Dy DD Mon HH24:MI') AS window, count(DISTINCT key) AS devices, sum(count) AS attempts FROM rate_limits WHERE key LIKE 'checkout:%' GROUP BY window_start ORDER BY window_start"
+          echo "=== Every order since $SINCE: number, time (Cairo), status, shop e-mail sent at (Cairo) ==="
+          q "SELECT number, to_char(created_at AT TIME ZONE 'Africa/Cairo','Dy DD Mon HH24:MI') AS placed, status, coalesce(to_char(notified_at AT TIME ZONE 'Africa/Cairo','DD Mon HH24:MI'),'NOT SENT') AS emailed, notify_attempts FROM orders WHERE created_at >= '$SINCE' ORDER BY created_at"
           echo "=== Order events since $SINCE ==="
           q "SELECT type, count(*) FROM order_events WHERE created_at >= '$SINCE' GROUP BY 1 ORDER BY 1" || true
       - name: Vercel server logs (masked)
