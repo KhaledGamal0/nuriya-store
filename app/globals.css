@@ -43,10 +43,10 @@ html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    while a page change takes longer than 150 ms (components/NavLoader.tsx). CSS only; the faint layer is the "empty" logo. */
 .logo-w { display: grid; }
 .logo-w > svg { grid-area: 1 / 1; }
-.logo-ghost { display: none; opacity: 0.18; }
+.logo-w > .logo-ghost { display: none; opacity: 0.18; } /* beats .logo { display: block } below */
 .hdr .logo-ink { animation: logo-write 0.9s var(--ease) 0.05s both; }
 html.nav-busy .hdr .logo-ink { animation: logo-write 0.9s var(--ease) infinite; }
-html.nav-busy .hdr .logo-ghost { display: block; }
+html.nav-busy .hdr .logo-w > .logo-ghost { display: block; }
 @keyframes logo-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .hdr .logo-ink, html.nav-busy .hdr .logo-ink { animation: none; } }
 /* No sideways jump when a panel locks the page on desktop (no effect on phones). */

@@ -34,3 +34,8 @@ test("one brand loader: the header logo writes itself on page load and on slow p
   assert.match(nav, /SHOW_AFTER = 150/, "fast page changes must not flash the loader");
   assert.match(nav, /GIVE_UP = \d{4}/, "the loader always stops");
 });
+
+test("the faint logo layer is hidden unless a page change is loading", () => {
+  assert.match(css, /\.logo-w > \.logo-ghost\s*\{[^}]*display:\s*none/);
+  assert.match(css, /html\.nav-busy \.hdr \.logo-w > \.logo-ghost\s*\{[^}]*display:\s*block/);
+});
