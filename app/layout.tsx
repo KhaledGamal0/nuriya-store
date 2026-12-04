@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         {/* Photo heights use the screen height measured ONCE (updated only when the phone turns), so the top
             photo never resizes or "zooms" while the browser bars slide in and out during scrolling. */}
-        <Script id="svh" strategy="beforeInteractive">{`(function(){var w=0;function s(){if(innerWidth===w)return;w=innerWidth;document.documentElement.style.setProperty('--svh',innerHeight/100+'px')}s();addEventListener('resize',s)})()`}</Script>
+        <Script id="svh" strategy="beforeInteractive">{`(function(){try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&'scrollRestoration' in history){history.scrollRestoration='manual';var t=function(){scrollTo(0,0)};t();addEventListener('DOMContentLoaded',t);addEventListener('load',function(){t();setTimeout(function(){t();history.scrollRestoration='auto'},50)})}}catch(e){}})();(function(){var w=0;function s(){if(innerWidth===w)return;w=innerWidth;document.documentElement.style.setProperty('--svh',innerHeight/100+'px')}s();addEventListener('resize',s)})()`}</Script>
         <LogoSymbol />
         <a className="skip" href="#main">
           Skip to content
