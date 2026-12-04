@@ -76,7 +76,11 @@ export function Header() {
               if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            <Logo className="logo" />
+            {/* Two layers: a faint "empty" logo and the ink logo that writes itself during pull-to-refresh. */}
+            <span className="logo-w">
+              <Logo className="logo logo-ghost" decorative />
+              <Logo className="logo logo-ink" />
+            </span>
           </Link>
           <div className="hdr-side hdr-side-r">
           <a className="hdr-link line-link" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">

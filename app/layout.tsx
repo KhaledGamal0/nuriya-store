@@ -10,6 +10,8 @@ import dynamic from "next/dynamic";
 import { StoreProvider } from "@/components/StoreProvider";
 import { getAreas, getCatalog } from "@/lib/store";
 import { Header } from "@/components/Header";
+import { LogoSymbol } from "@/components/LogoSymbol";
+import { PullRefresh } from "@/components/PullRefresh";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
@@ -49,6 +51,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* Photo heights use the screen height measured ONCE (updated only when the phone turns), so the top
             photo never resizes or "zooms" while the browser bars slide in and out during scrolling. */}
         <Script id="svh" strategy="beforeInteractive">{`(function(){var w=0;function s(){if(innerWidth===w)return;w=innerWidth;document.documentElement.style.setProperty('--svh',innerHeight/100+'px')}s();addEventListener('resize',s)})()`}</Script>
+        <LogoSymbol />
         <a className="skip" href="#main">
           Skip to content
         </a>
@@ -58,6 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           {offerRuns && <LaunchOffer />}
+          <PullRefresh />
         </BagProvider>
         </StoreProvider>
         {/* Visitor counts (Vercel Web Analytics): no cookies, no personal data, ~1 KB loaded after everything else. */}
