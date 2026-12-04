@@ -78,8 +78,8 @@ export function Header() {
           >
             {/* Two layers: a faint "empty" logo and the ink logo that writes itself during pull-to-refresh. */}
             <span className="logo-w">
-              <Logo className="logo logo-ghost" decorative />
               <Logo className="logo logo-ink" />
+              <Logo className="logo logo-ghost" decorative />
             </span>
           </Link>
           <div className="hdr-side hdr-side-r">
