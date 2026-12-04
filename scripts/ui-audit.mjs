@@ -403,6 +403,28 @@ for (const [vp, opts] of Object.entries(VIEWPORTS)) {
     await page.screenshot({ path: `${OUT}/shots/${vp}-${name}-full.png`, fullPage: true });
   }
 
+  // Dec 4 2026: home cards swipe through each colour's photos; position bars show while swiping, then fade.
+  if (vp === "mobile") {
+    where = "home-card-swipe";
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    if (await page.locator("dialog[open]").count()) await page.keyboard.press("Escape");
+    const strip = page.locator(".pcg").first();
+    await strip.scrollIntoViewIfNeeded();
+    const slides = await strip.locator(".pcg-i").count();
+    if (slides < 2) add(vp, where, "flow", `home card has ${slides} photo(s) to swipe`);
+    await strip.dispatchEvent("touchstart");
+    await strip.evaluate((el) => el.scrollTo({ left: el.clientWidth, behavior: "instant" }));
+    await page.waitForTimeout(400);
+    const bar = page.locator(".pcg-bar").first();
+    if (!(await bar.evaluate((el) => el.classList.contains("on")))) add(vp, where, "flow", "position bars did not show while swiping");
+    if ((await bar.locator("i.c").count()) !== 1) add(vp, where, "flow", "position bars do not mark the current photo");
+    await page.waitForTimeout(2200);
+    if (await bar.evaluate((el) => el.classList.contains("on"))) add(vp, where, "flow", "position bars did not fade after swiping stopped");
+    const img2 = strip.locator(".pcg-i").nth(1).locator("img");
+    if (!(await img2.count()) || !(await img2.evaluate((im) => im.complete && im.naturalWidth > 0))) add(vp, where, "flow", "second card photo did not load after swiping");
+    await shot(page, "mobile-home-card-swipe");
+  }
+
   // Nov 22 2026: the thank-you page opens only for a real order; anything else lands on the home page.
   for (const fake of ["/checkout/done", "/checkout/done?o=NUR-ABCDEF&p=cod", "/checkout/done?o=hello"]) {
     where = "order-done-guard";
