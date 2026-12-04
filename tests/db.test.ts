@@ -18,7 +18,7 @@ test("seed created the catalog and all delivery areas", { skip }, async () => {
     SELECT (SELECT count(*) FROM products)::int AS products, (SELECT count(*) FROM colorways)::int AS colorways,
            (SELECT count(*) FROM variants)::int AS variants, (SELECT count(*) FROM shipping_areas)::int AS areas,
            (SELECT count(*) FROM media)::int AS media`;
-  assert.deepEqual({ ...c }, { products: 1, colorways: 2, variants: 4, areas: 29, media: 6 });
+  assert.deepEqual({ ...c }, { products: 1, colorways: 2, variants: 4, areas: 29, media: 8 });
 });
 
 test("storefront reads price, photos and fees from the database", { skip }, async () => {
@@ -110,5 +110,5 @@ test("seeding twice changes nothing", { skip }, async () => {
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["--experimental-strip-types", "scripts/db-seed.ts"], { env: process.env, stdio: "ignore" });
   const [c] = await sql!`SELECT (SELECT count(*) FROM variants)::int AS v, (SELECT count(*) FROM media)::int AS m, (SELECT count(*) FROM shipping_areas)::int AS a`;
-  assert.deepEqual({ ...c }, { v: 4, m: 6, a: 29 });
+  assert.deepEqual({ ...c }, { v: 4, m: 8, a: 29 });
 });
