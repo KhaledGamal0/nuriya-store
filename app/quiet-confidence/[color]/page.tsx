@@ -11,7 +11,7 @@ import { Gallery } from "@/components/Gallery";
 import { ProductPurchase } from "@/components/ProductPurchase";
 import { SizeTable } from "@/components/SizeTable";
 import { LivePrice } from "@/components/LivePrice";
-import { SaleNote } from "@/components/LaunchOffer";
+import { SaleNote } from "@/components/SaleNote";
 import { preview } from "@/lib/blur";
 
 type Params = { params: Promise<{ color: string }> };

@@ -6,13 +6,16 @@ import Script from "next/script";
 import { VisitorPlace } from "@/components/VisitorPlace";
 import { MetaPixel } from "@/components/MetaPixel";
 import { META_PIXEL_ID, fbCookies, fbInit } from "@/lib/pixel";
-import { LaunchOffer } from "@/components/LaunchOffer";
+import dynamic from "next/dynamic";
 import { StoreProvider } from "@/components/StoreProvider";
 import { getAreas, getCatalog } from "@/lib/store";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
+
+// The offer popup's code loads only while an offer runs (Dec 4 2026): no offer, no popup download.
+const LaunchOffer = dynamic(() => import("@/components/LaunchOffer").then((m) => m.LaunchOffer));
 
 const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "normal", variable: "--font-display", display: "swap" });
 const body = Poppins({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-body", display: "swap" });
@@ -38,6 +41,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const [catalog, areas] = await Promise.all([getCatalog(), getAreas()]);
+  // Same rule as inside the popup: a timed sale, or a limited-pieces offer with pieces left.
+  const offerRuns = Boolean(catalog.sale) || (catalog.compareAtPiasters != null && (catalog.offerPiecesLeft ?? 0) > 0);
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${arabic.variable}`}>
       <body>
@@ -52,7 +57,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <LaunchOffer />
+          {offerRuns && <LaunchOffer />}
         </BagProvider>
         </StoreProvider>
         {/* Visitor counts (Vercel Web Analytics): no cookies, no personal data, ~1 KB loaded after everything else. */}
