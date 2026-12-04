@@ -163,9 +163,11 @@ export function ProductPurchase({ color }: { color: ColorId }) {
         >
           Select {fit.size}
         </button>
-        <p className="model-fit">
-          For reference: our model is {PRODUCT.model.heightCm} cm · {PRODUCT.model.weightKg} kg and wears {PRODUCT.model.wears}.
-        </p>
+        {PRODUCT.model && (
+          <p className="model-fit">
+            For reference: our model is {PRODUCT.model.heightCm} cm · {PRODUCT.model.weightKg} kg and wears {PRODUCT.model.wears}.
+          </p>
+        )}
       </Dialog>
     </>
   );
@@ -174,6 +176,7 @@ export function ProductPurchase({ color }: { color: ColorId }) {
 /** The model in the photos, one short line. */
 function ModelFit() {
   const m = PRODUCT.model;
+  if (!m) return null; // new photos: model details not given yet (TODO(khaled))
   return (
     <p className="model-fit">
       Model is {m.heightCm} cm · {m.weightKg} kg · wears {m.wears}
