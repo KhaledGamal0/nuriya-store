@@ -38,19 +38,19 @@
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: no-preference) { html[data-scroll-behavior="smooth"] { scroll-behavior: smooth; } }
 /* No bounce (iPhone) or stretch (Android) at the top or bottom of the page: the top photo never looks like it zooms or moves. */
-/* Dec 4 2026: the browser's own pull-to-refresh and bounce are off; Nuriya's logo pull-to-refresh replaces them
-   (components/PullRefresh.tsx), including inside Instagram's in-app browser. */
-html, body { overscroll-behavior-y: none; }
-main { transition: transform 0.35s var(--ease); }
-html.ptr-pull main { transform: translateY(var(--ptr-y, 0px)); transition: none; }
+/* Dec 4 2026: scrolling, bounce and pull-to-refresh are the phone's own (never set overscroll-behavior on html/body).
+   Brand moment instead: the header logo writes itself once on every full page load (first visit, refresh) and
+   while a page change takes longer than 150 ms (components/NavLoader.tsx). CSS only; the faint layer is the "empty" logo. */
 .logo-w { display: inline-grid; }
 .logo-w > svg { grid-area: 1 / 1; }
-.logo-ghost { opacity: 0; transition: opacity 0.2s; }
-html.ptr-pull .logo-ghost, html.ptr-busy .logo-ghost { opacity: 0.18; }
-.logo-ink { clip-path: inset(0 calc((1 - var(--ptr, 1)) * 100%) 0 0); }
-html.ptr-busy .logo-ink { animation: ptr-write 1.1s var(--ease) both; }
-@keyframes ptr-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@media (prefers-reduced-motion: reduce) { html.ptr-busy .logo-ink { animation: none; } main { transition: none; } }
+.logo-ghost { opacity: 0; }
+.hdr .logo-ink { animation: logo-write 0.9s var(--ease) 0.05s both; }
+.hdr .logo-ghost { animation: logo-ghost 1.2s var(--ease) both; }
+html.nav-busy .hdr .logo-ink { animation: logo-write 0.9s var(--ease) infinite; }
+html.nav-busy .hdr .logo-ghost { animation: none; opacity: 0.18; }
+@keyframes logo-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes logo-ghost { from, 70% { opacity: 0.18; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hdr .logo-ink, .hdr .logo-ghost, html.nav-busy .hdr .logo-ink { animation: none; } }
 /* No sideways jump when a panel locks the page on desktop (no effect on phones). */
 html { scrollbar-gutter: stable; }
 body {

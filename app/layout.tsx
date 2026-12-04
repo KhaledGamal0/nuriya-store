@@ -11,7 +11,7 @@ import { StoreProvider } from "@/components/StoreProvider";
 import { getAreas, getCatalog } from "@/lib/store";
 import { Header } from "@/components/Header";
 import { LogoSymbol } from "@/components/LogoSymbol";
-import { PullRefresh } from "@/components/PullRefresh";
+import { NavLoader } from "@/components/NavLoader";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
@@ -61,7 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           {offerRuns && <LaunchOffer />}
-          <PullRefresh />
+          <NavLoader />
         </BagProvider>
         </StoreProvider>
         {/* Visitor counts (Vercel Web Analytics): no cookies, no personal data, ~1 KB loaded after everything else. */}
