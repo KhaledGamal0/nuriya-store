@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 const SHOW_AFTER = 150; // ms: fast page changes never flash the loader
 const GIVE_UP = 8000; // ms: never leave it running if a page change fails
+let firstLoad = true; // the first page of this visit (a reload is only ever the first page)
 
 /**
  * Brand loader for page changes (Khaled, Dec 4 2026): when a page takes longer than 150 ms to appear, the header
@@ -16,6 +17,21 @@ export function NavLoader() {
 
   useEffect(() => {
     document.documentElement.classList.remove("nav-busy");
+    // Never leave "#shop" (or any #section) in the address (Khaled, Dec 4 2026): otherwise a later reload jumps
+    // back to that section instead of opening where the shopper is. A reload opens at the top; a link that
+    // arrives with a section scrolls there first, then the address is tidied without moving the page.
+    if (!location.hash) return;
+    const clean = () => history.replaceState(history.state, "", location.pathname + location.search);
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (firstLoad && nav?.type === "reload") {
+      clean();
+      window.scrollTo(0, 0);
+    } else {
+      const t = window.setTimeout(clean, 900);
+      firstLoad = false;
+      return () => window.clearTimeout(t);
+    }
+    firstLoad = false;
   }, [path]);
 
   useEffect(() => {
@@ -27,7 +43,18 @@ export function NavLoader() {
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname) {
+        // Same page, a section link ("Shop now"): scroll there smoothly without writing "#shop" into the address.
+        const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+        if (target) {
+          e.preventDefault();
+          e.stopPropagation(); // capture phase: the link itself must not add the "#section" to the address
+          const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+        }
+        return;
+      }
       window.clearTimeout(show);
       window.clearTimeout(stop);
       const from = location.pathname;
@@ -36,9 +63,9 @@ export function NavLoader() {
       }, SHOW_AFTER);
       stop = window.setTimeout(() => root.classList.remove("nav-busy"), GIVE_UP);
     };
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
       window.clearTimeout(show);
       window.clearTimeout(stop);
     };
