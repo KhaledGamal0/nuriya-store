@@ -27,11 +27,11 @@ test("storefront reads price, photos and fees from the database", { skip }, asyn
   assert.equal(catalog.pricePiasters, 100_000);
   assert.equal(catalog.compareAtPiasters, 120_000); // offer: old price shown struck through
   assert.equal(catalog.sale, null, "no timed sale on a fresh database");
-  // Dec 4 2026: 4 photos per colour, opening with the on-model front (home card + product page first photo).
+  // Dec 4 2026 (Khaled): 4 photos per colour, opening with the shirt-only flat photo, then the model.
   assert.equal(catalog.colors.cream.images.length, 4);
   assert.equal(catalog.colors.burgundy.images.length, 4);
-  assert.equal(catalog.colors.cream.images[0]?.src, "/images/white-front.jpg");
-  assert.equal(catalog.colors.burgundy.images[0]?.src, "/images/burgundy-front.jpg");
+  assert.equal(catalog.colors.cream.images[0]?.src, "/images/white-flat.jpg");
+  assert.equal(catalog.colors.burgundy.images[0]?.src, "/images/burgundy-flat.jpg");
   assert.ok(catalog.colors.cream.sizes.every((s) => s.available));
   const areas = await getAreas();
   assert.equal(areas.length, 29);
