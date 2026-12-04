@@ -147,10 +147,16 @@ button.u { min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 900px) { .grid { gap: var(--s4) var(--s3); } }
 .pc { display: grid; gap: var(--s2); }
 .pc-ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); }
-.pc-ph img { object-fit: cover; transition: opacity 0.6s var(--ease), transform 1.2s var(--ease); }
-.pc-ph img + img { opacity: 0; }
+.pc-ph img { object-fit: cover; transition: transform 1.2s var(--ease); }
+/* Home card photos (Dec 4 2026): swipe strip + thin position bars that show while swiping, then fade. */
+.pcg { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pcg::-webkit-scrollbar { display: none; }
+.pcg-i { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.pcg-bar { position: absolute; left: 0; right: 0; bottom: var(--s1); z-index: 1; display: flex; justify-content: center; gap: 4px; opacity: 0; transition: opacity 0.4s var(--ease); pointer-events: none; }
+.pcg-bar.on { opacity: 1; }
+.pcg-bar i { width: 14px; height: 2px; background: color-mix(in srgb, var(--ink) 25%, transparent); transition: background 0.3s; }
+.pcg-bar i.c { background: var(--ink); }
 @media (hover: hover) {
-  .pc:hover .pc-ph img + img { opacity: 1; }
   .pc:hover .pc-ph img { transform: scale(1.02); }
 }
 .pc-t { display: grid; gap: 2px; font-size: 14px; }

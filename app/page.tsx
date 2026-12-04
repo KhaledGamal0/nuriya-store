@@ -4,6 +4,7 @@ import { getCatalog } from "@/lib/store";
 import { productPath } from "@/lib/catalog";
 import { preview } from "@/lib/blur";
 import { SaleTag } from "@/components/SaleTag";
+import { CardPhotos } from "@/components/CardPhotos";
 import { LivePrice } from "@/components/LivePrice";
 import { PHONE_FULL } from "@/lib/sizes";
 
@@ -48,12 +49,10 @@ export default async function Home() {
           {catalog.colorOrder.map((c) => {
             const color = catalog.colors[c];
             const first = color.images[0]!;
-            const second = color.images[1] ?? first;
             return (
               <Link className="pc" href={productPath(c)} key={c}>
                 <div className="pc-ph" style={preview(first.src)}>
-                  <Image src={first.src} alt={first.alt} fill quality={65} sizes="(min-width: 900px) 600px, 50vw" loading="eager" fetchPriority="low" decoding="sync" />
-                  <Image src={second.src} alt="" fill quality={65} sizes="(min-width: 900px) 600px, 50vw" />
+                  <CardPhotos photos={color.images} sizes="(min-width: 900px) 600px, 50vw" />
                   {color.sizes.some((s) => s.available) && <SaleTag />}
                 </div>
                 <div className="pc-t">
