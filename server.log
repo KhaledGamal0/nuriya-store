@@ -1,0 +1,618 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3000
+- Network:       http://10.1.0.121:3000
+✓ Ready in 99ms
+✓ Running next.config.ts took 28ms
+[store] catalog start
+[store] areas start
+[store] areas done in 43ms
+[store] catalog done in 55ms
+[store] catalog start
+[store] areas start
+[store] areas done in 7ms
+[store] catalog done in 15ms
+[store] catalog start
+[store] areas start
+[store] areas done in 4ms
+[store] catalog done in 10ms
+[store] catalog start
+[store] areas start
+[store] areas done in 11ms
+[store] catalog done in 18ms
+order.saved { number: 'NUR-3TQKPT', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 14ms
+[store] catalog done in 23ms
+[store] catalog start
+[store] areas start
+[store] areas done in 13ms
+[store] catalog done in 19ms
+[store] catalog start
+[store] areas start
+[store] areas done in 6ms
+[store] catalog done in 9ms
+[store] catalog start
+[store] areas start
+[store] areas done in 13ms
+[store] catalog done in 21ms
+order.saved { number: 'NUR-3NRV69', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 11ms
+[store] catalog done in 23ms
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] areas done in 10ms
+[store] catalog done in 15ms
+[store] areas done in 19ms
+[store] catalog done in 34ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 6ms
+[store] catalog start
+[store] areas start
+[store] areas done in 10ms
+[store] catalog start
+[store] areas start
+[store] areas done in 9ms
+[store] catalog done in 28ms
+[store] catalog done in 22ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 4ms
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] areas done in 5ms
+[store] areas done in 7ms
+[store] catalog done in 8ms
+[store] catalog done in 16ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 7ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 6ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 10ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+[store] catalog start
+[store] areas start
+[store] areas done in 5ms
+[store] catalog done in 9ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 5ms
+[store] catalog start
+[store] areas start
+[store] areas done in 5ms
+[store] catalog done in 6ms
+[store] catalog start
+[store] areas start
+[store] areas done in 4ms
+[store] catalog done in 7ms
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] areas done in 5ms
+[store] catalog done in 6ms
+[store] catalog done in 12ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 5ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 4ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] areas done in 7ms
+[store] areas done in 6ms
+[store] catalog done in 12ms
+[store] catalog done in 14ms
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] areas done in 5ms
+[store] areas done in 2ms
+[store] catalog done in 8ms
+[store] catalog done in 11ms
+[store] catalog start
+[store] areas start
+[store] areas done in 13ms
+[store] catalog done in 23ms
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] areas done in 295ms
+[store] areas done in 254ms
+[store] areas done in 266ms
+[store] catalog start
+[store] areas start
+[store] areas done in 245ms
+[store] areas done in 230ms
+[store] areas done in 207ms
+[store] areas done in 228ms
+[store] areas done in 196ms
+[store] areas done in 170ms
+[store] areas done in 146ms
+[store] areas done in 144ms
+[store] areas done in 138ms
+[store] areas done in 105ms
+[store] areas done in 128ms
+[store] areas done in 86ms
+[store] areas done in 79ms
+[store] areas done in 75ms
+[store] areas done in 78ms
+[store] areas done in 76ms
+[store] areas done in 83ms
+[store] areas done in 88ms
+[store] areas done in 86ms
+[store] areas done in 85ms
+[store] areas done in 82ms
+[store] areas done in 84ms
+[store] areas done in 82ms
+[store] areas done in 77ms
+[store] areas done in 74ms
+[store] areas done in 73ms
+[store] areas done in 68ms
+[store] catalog done in 387ms
+[store] catalog done in 356ms
+[store] catalog done in 369ms
+[store] catalog done in 345ms
+[store] catalog done in 330ms
+[store] catalog done in 285ms
+[store] catalog done in 331ms
+[store] catalog done in 314ms
+[store] catalog done in 274ms
+[store] catalog done in 254ms
+[store] catalog done in 240ms
+[store] catalog done in 252ms
+[store] catalog done in 191ms
+[store] catalog done in 182ms
+[store] catalog done in 211ms
+[store] catalog done in 234ms
+[store] catalog done in 177ms
+[store] catalog done in 182ms
+[store] catalog done in 178ms
+[store] catalog done in 174ms
+[store] catalog done in 179ms
+[store] catalog done in 183ms
+[store] catalog done in 175ms
+[store] catalog done in 180ms
+[store] catalog done in 185ms
+[store] catalog done in 172ms
+[store] catalog done in 176ms
+[store] catalog done in 182ms
+[store] catalog done in 171ms
+[store] catalog done in 179ms
+order.saved { number: 'NUR-3JCBX7', existing: false, payment: 'cod' }
+order.saved { number: 'NUR-9HE9QQ', existing: false, payment: 'cod' }
+order.saved { number: 'NUR-CB68E7', existing: false, payment: 'cod' }
+order.saved { number: 'NUR-3P6CFG', existing: false, payment: 'cod' }
+order.saved { number: 'NUR-9BTLAE', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+order.saved { number: 'NUR-CAP4UX', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+order.saved { number: 'NUR-Q32M9Q', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+order.saved { number: 'NUR-RTGKU8', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+order.saved { number: 'NUR-JLUESD', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+order.saved { number: 'NUR-H6SQ63', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+[store] areas done in 265ms
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+[store] areas done in 260ms
+[store] areas done in 250ms
+[store] areas done in 240ms
+[store] areas done in 222ms
+[store] areas done in 200ms
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+[store] areas done in 202ms
+[store] areas done in 184ms
+[store] areas done in 194ms
+[store] areas done in 178ms
+[store] catalog start
+[store] areas start
+[store] areas done in 178ms
+checkout.refused sold_out
+[store] catalog start
+[store] areas start
+[store] areas done in 172ms
+[store] areas done in 165ms
+[store] areas done in 151ms
+[store] areas done in 159ms
+[store] areas done in 135ms
+[store] areas done in 143ms
+[store] areas done in 129ms
+[store] areas done in 122ms
+[store] areas done in 115ms
+[store] areas done in 110ms
+[store] areas done in 101ms
+[store] areas done in 85ms
+[store] areas done in 71ms
+[store] areas done in 54ms
+[store] areas done in 41ms
+[store] areas done in 39ms
+[store] catalog done in 371ms
+[store] catalog done in 354ms
+[store] catalog done in 338ms
+[store] catalog done in 276ms
+[store] catalog done in 327ms
+[store] catalog done in 302ms
+[store] catalog done in 274ms
+[store] catalog done in 253ms
+[store] catalog done in 273ms
+[store] catalog done in 252ms
+[store] catalog done in 268ms
+[store] catalog done in 245ms
+[store] catalog done in 230ms
+[store] catalog done in 215ms
+[store] catalog done in 246ms
+[store] catalog done in 213ms
+[store] catalog done in 209ms
+[store] catalog done in 238ms
+[store] catalog done in 180ms
+[store] catalog done in 192ms
+[store] catalog done in 211ms
+[store] catalog done in 211ms
+[store] catalog done in 171ms
+[store] catalog done in 162ms
+[store] catalog done in 142ms
+[store] catalog done in 125ms
+[store] catalog done in 133ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 5ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 4ms
+[store] catalog start
+[store] areas start
+[store] catalog start
+[store] areas start
+[store] areas done in 5ms
+[store] areas done in 4ms
+[store] catalog done in 9ms
+[store] catalog done in 17ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-9EB6N4', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 4ms
+[store] catalog start
+[store] areas start
+[store] areas done in 3ms
+[store] catalog done in 5ms
+order.saved { number: 'NUR-PY8UKP', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 5ms
+order.saved { number: 'NUR-PY8UKP', existing: true, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 4ms
+[store] catalog done in 5ms
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-R82ELB', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-QDQZ43', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-BGHZ7Y', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 6ms
+order.saved { number: 'NUR-BMG72L', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-9PPWCF', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-SNTE3U', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-V2GNAC', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-SZ4A4B', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-B2PEGW', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-H5UQRP', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 2ms
+order.saved { number: 'NUR-D5VW4J', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-YFSVP3', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-ZW77SD', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-LD2C8L', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-LCFT4A', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-L2XQEA', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-Y3PSQ3', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-V52DFQ', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-UEL3KU', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 5ms
+order.saved { number: 'NUR-84CZDC', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-U35TDP', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-WF4JFE', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-YDU4WJ', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-S3YBF3', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-FLB9S2', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-N9UTD9', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 4ms
+order.saved { number: 'NUR-XW4RFB', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-MVEZFH', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 2ms
+order.saved { number: 'NUR-G48FDQ', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-VB8X3A', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-3LLGL2', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-HQH256', existing: false, payment: 'cod' }
+[store] catalog start
+[store] areas start
+[store] areas done in 2ms
+[store] catalog done in 3ms
+checkout.refused rate_limited
+[store] catalog start
+[store] areas start
+[store] areas done in 1ms
+[store] catalog done in 3ms
+order.saved { number: 'NUR-QPUZDA', existing: false, payment: 'cod' }

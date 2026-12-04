@@ -1,0 +1,8 @@
+[
+  {
+    "vp": "mobile",
+    "where": "/",
+    "kind": "lighthouse",
+    "detail": "LCP 2.26s (budget 2.0s)"
+  }
+]
