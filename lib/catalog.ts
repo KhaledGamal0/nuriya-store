@@ -58,8 +58,8 @@ export const PRODUCT = {
       swatch: "#FFFFFF",
       detail: "White body, burgundy collar and burgundy embroidery.",
       images: [
-        { src: "/images/white-front.jpg", alt: "Girl in the white Quiet Confidence quarter-zip with a burgundy collar, black leggings and a burgundy cap", width: 1600, height: 2000 },
         { src: "/images/white-flat.jpg", alt: "White quarter-zip laid flat: burgundy collar, ring-pull zip and burgundy QUIET CONFIDENCE embroidery", width: 1600, height: 2000 },
+        { src: "/images/white-front.jpg", alt: "Girl in the white Quiet Confidence quarter-zip with a burgundy collar, black leggings and a burgundy cap", width: 1600, height: 2000 },
         { src: "/images/white-back.jpg", alt: "Back of the white quarter-zip: burgundy collar and curved hem", width: 1600, height: 2000 },
         { src: "/images/white-cuff.jpg", alt: "White cuff embroidered in burgundy: do what you love, love what you do", width: 1444, height: 1805 },
       ],
@@ -70,8 +70,8 @@ export const PRODUCT = {
       swatch: "#7A2B3C",
       detail: "Burgundy body, white collar and white embroidery.",
       images: [
-        { src: "/images/burgundy-front.jpg", alt: "Girl in the burgundy Quiet Confidence quarter-zip with a white collar and wide-leg jeans", width: 1600, height: 2000 },
         { src: "/images/burgundy-flat.jpg", alt: "Burgundy quarter-zip laid flat: white collar, ring-pull zip and white QUIET CONFIDENCE embroidery", width: 1600, height: 2000 },
+        { src: "/images/burgundy-front.jpg", alt: "Girl in the burgundy Quiet Confidence quarter-zip with a white collar and wide-leg jeans", width: 1600, height: 2000 },
         { src: "/images/burgundy-back.jpg", alt: "Back of the burgundy quarter-zip: white collar and curved hem", width: 1600, height: 2000 },
         { src: "/images/burgundy-detail.jpg", alt: "Close-up of the burgundy quarter-zip: white collar, ring-pull zip and white sleeve embroidery", width: 1245, height: 1556 },
       ],
