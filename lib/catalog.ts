@@ -40,8 +40,11 @@ export const PRODUCT = {
     "“do what you love, love what you do” stitched on the left sleeve, near the cuff.",
     "Pointed contrast collar, quarter-zip with silver teeth and a round ring pull, dropped shoulders, ribbed cuffs, curved hem.",
   ],
-  /** The model in the photos, both colours (Khaled, Oct 11 2026). Shown next to the size buttons. */
-  model: { heightCm: 160, weightKg: 50, wears: "S/M" as SizeId },
+  /**
+   * The model in the photos. null since the new photos (Dec 4 2026): different models, height/weight/size not given yet,
+   * so no line is shown rather than a wrong one. TODO(khaled): each model's height, weight and size worn.
+   */
+  model: null as { heightCm: number; weightKg: number; wears: SizeId } | null,
   /** Material (Khaled, Nov 20 2026). TODO(khaled): care instructions. */
   fabric: "Melton fabric on the outside, lined inside with a soft toweling material for warmth and comfort." as string | null,
   sizeChart: [
@@ -55,9 +58,10 @@ export const PRODUCT = {
       swatch: "#FFFFFF",
       detail: "White body, burgundy collar and burgundy embroidery.",
       images: [
-        { src: "/images/cream-hd-model.jpg", alt: "Smiling girl in the white Quiet Confidence quarter-zip with a burgundy collar, wide-leg jeans and an iced coffee", width: 1500, height: 1875 },
-        { src: "/images/cream-hd-chest.jpg", alt: "Close-up of the white quarter-zip: burgundy collar, ring-pull zip and burgundy QUIET CONFIDENCE embroidery", width: 1170, height: 1462 },
-        { src: "/images/cream-hd-sleeve.jpg", alt: "White cuff embroidered in burgundy: do what you love, love what you do", width: 1170, height: 1462 },
+        { src: "/images/white-front.jpg", alt: "Girl in the white Quiet Confidence quarter-zip with a burgundy collar, black leggings and a burgundy cap", width: 1600, height: 2000 },
+        { src: "/images/white-flat.jpg", alt: "White quarter-zip laid flat: burgundy collar, ring-pull zip and burgundy QUIET CONFIDENCE embroidery", width: 1600, height: 2000 },
+        { src: "/images/white-back.jpg", alt: "Back of the white quarter-zip: burgundy collar and curved hem", width: 1600, height: 2000 },
+        { src: "/images/white-cuff.jpg", alt: "White cuff embroidered in burgundy: do what you love, love what you do", width: 1444, height: 1805 },
       ],
     },
     burgundy: {
@@ -66,9 +70,10 @@ export const PRODUCT = {
       swatch: "#7A2B3C",
       detail: "Burgundy body, white collar and white embroidery.",
       images: [
-        { src: "/images/burgundy-hd-collar.jpg", alt: "Burgundy quarter-zip worn with jeans, hand at the white collar", width: 1300, height: 1625 },
-        { src: "/images/burgundy-hd-flatlay.jpg", alt: "Burgundy quarter-zip laid flat: white collar, Nuriya label, ring-pull zip and white embroidery on the chest and sleeve", width: 1590, height: 1987 },
-        { src: "/images/burgundy-hd-full.jpg", alt: "Full-length look: burgundy quarter-zip, wide-leg jeans and white trainers", width: 1480, height: 1850 },
+        { src: "/images/burgundy-front.jpg", alt: "Girl in the burgundy Quiet Confidence quarter-zip with a white collar and wide-leg jeans", width: 1600, height: 2000 },
+        { src: "/images/burgundy-flat.jpg", alt: "Burgundy quarter-zip laid flat: white collar, ring-pull zip and white QUIET CONFIDENCE embroidery", width: 1600, height: 2000 },
+        { src: "/images/burgundy-back.jpg", alt: "Back of the burgundy quarter-zip: white collar and curved hem", width: 1600, height: 2000 },
+        { src: "/images/burgundy-detail.jpg", alt: "Close-up of the burgundy quarter-zip: white collar, ring-pull zip and white sleeve embroidery", width: 1245, height: 1556 },
       ],
     },
   } satisfies Record<ColorId, Colorway>,
