@@ -425,6 +425,35 @@ for (const [vp, opts] of Object.entries(VIEWPORTS)) {
     await shot(page, "mobile-home-card-swipe");
   }
 
+  // Dec 4 2026: "Shop now" scrolls to the products every time without "#shop" in the address, and a reload
+  // after product → back → top opens at the top.
+  if (vp === "mobile") {
+    where = "shop-now-and-reload";
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(1200);
+    if (await page.locator("dialog[open]").count()) await page.keyboard.press("Escape");
+    for (const round of [1, 2]) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(300);
+      await page.getByRole("link", { name: "Shop now" }).click();
+      await page.waitForTimeout(1200);
+      const top = await page.evaluate(() => document.getElementById("shop")?.getBoundingClientRect().top ?? 9999);
+      if (Math.abs(top) > 120) add(vp, where, "flow", `"Shop now" tap ${round} did not bring the products into view`);
+      if (page.url().includes("#")) add(vp, where, "flow", `"Shop now" wrote "${new URL(page.url()).hash}" into the address`);
+    }
+    await page.locator(".pc").first().click();
+    await page.waitForURL(/quiet-confidence/);
+    await page.waitForTimeout(800);
+    await page.goBack();
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(400);
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForTimeout(1500);
+    const y = await page.evaluate(() => Math.round(window.scrollY));
+    if (y > 5) add(vp, where, "flow", `reload after product → back → top opened at ${y}px, not at the top`);
+  }
+
   // Nov 22 2026: the thank-you page opens only for a real order; anything else lands on the home page.
   for (const fake of ["/checkout/done", "/checkout/done?o=NUR-ABCDEF&p=cod", "/checkout/done?o=hello"]) {
     where = "order-done-guard";
