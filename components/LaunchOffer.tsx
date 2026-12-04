@@ -153,16 +153,3 @@ export function LaunchOffer() {
     </Dialog>
   );
 }
-
-/** One quiet line under the product price while a sale runs: what it is and how long is left. */
-export function SaleNote() {
-  const { catalog } = useStore();
-  const left = useCountdown(catalog.sale?.endsAt, Boolean(catalog.sale));
-  if (!catalog.sale) return null;
-  return (
-    <p className="sale-note">
-      Black Friday · Save {formatEgp((catalog.compareAtPiasters ?? catalog.pricePiasters) - catalog.pricePiasters)} · ends in{" "}
-      <span className="sale-t">{left ? left.text : " "}</span>
-    </p>
-  );
-}
