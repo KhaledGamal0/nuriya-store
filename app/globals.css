@@ -41,16 +41,14 @@ html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* Dec 4 2026: scrolling, bounce and pull-to-refresh are the phone's own (never set overscroll-behavior on html/body).
    Brand moment instead: the header logo writes itself once on every full page load (first visit, refresh) and
    while a page change takes longer than 150 ms (components/NavLoader.tsx). CSS only; the faint layer is the "empty" logo. */
-.logo-w { display: inline-grid; }
+.logo-w { display: grid; }
 .logo-w > svg { grid-area: 1 / 1; }
-.logo-ghost { opacity: 0; }
+.logo-ghost { display: none; opacity: 0.18; }
 .hdr .logo-ink { animation: logo-write 0.9s var(--ease) 0.05s both; }
-.hdr .logo-ghost { animation: logo-ghost 1.2s var(--ease) both; }
 html.nav-busy .hdr .logo-ink { animation: logo-write 0.9s var(--ease) infinite; }
-html.nav-busy .hdr .logo-ghost { animation: none; opacity: 0.18; }
+html.nav-busy .hdr .logo-ghost { display: block; }
 @keyframes logo-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes logo-ghost { from, 70% { opacity: 0.18; } to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .hdr .logo-ink, .hdr .logo-ghost, html.nav-busy .hdr .logo-ink { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hdr .logo-ink, html.nav-busy .hdr .logo-ink { animation: none; } }
 /* No sideways jump when a panel locks the page on desktop (no effect on phones). */
 html { scrollbar-gutter: stable; }
 body {
